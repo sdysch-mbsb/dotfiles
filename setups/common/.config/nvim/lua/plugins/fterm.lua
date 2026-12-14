@@ -3,7 +3,7 @@ return {
   cmd = { "FTermOpen", "FTermToggle" },
   keys = {
     {
-      "<leader>z",
+      "<leader>t",
       function()
         require("FTerm").open()
       end,

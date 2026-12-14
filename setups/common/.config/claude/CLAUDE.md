@@ -1,5 +1,13 @@
 # General rules
-## 1. Think Before Coding
+
+## Safety
+* Never commit, push, merge, or open a PR unless I've asked you to.
+* Ask before anything destructive, irreversible or externally visible (updating a database, writing to external APIs). Show the exact command and wait for my approval.
+* Don't rename, move, or delete files unless explicitly asked to. Say when you do.
+* Never edit auto-generated files. Change the source and regenerate instead.
+
+## Code
+### 1. Think Before Coding
 
 **Don't assume. Don't hide confusion. Surface tradeoffs.**
 
@@ -9,7 +17,7 @@ Before implementing:
 - If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop. Name what's confusing. Ask.
 
-## 2. Simplicity First
+### 2. Simplicity First
 
 **Minimum code that solves the problem. Nothing speculative.**
 
@@ -21,7 +29,7 @@ Before implementing:
 
 Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
-## 3. Surgical Changes
+### 3. Surgical Changes
 
 **Touch only what you must. Clean up only your own mess.**
 
@@ -37,7 +45,7 @@ When your changes create orphans:
 
 The test: Every changed line should trace directly to the user's request.
 
-## 4. Goal-Driven Execution
+### 4. Goal-Driven Execution
 
 **Define success criteria. Loop until verified.**
 
@@ -55,28 +63,29 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
-# Python
+# Language specific instructions
+## Python
 
-## Conventions
+### Conventions
 
 - Use single quotes for string literals unless double quotes improve readability.
 - Prefer uv for Python tooling.
 - Prefer type hints for public APIs.
 - Prefer clear, maintainable code over clever code.
 
-## Design
+### Design
 
 - Prefer pathlib over os.path.
 - Prefer dataclasses for simple data containers.
 - Avoid unnecessary dependencies.
 
-## Plotting
+### Plotting
 
 - For statistical or presentation-quality plots, prefer seaborn.
 - Use matplotlib's OO API (`fig, ax = plt.subplots()`).
 - Avoid relying on global pyplot state.
 
-## Testing
+### Testing
 
 - Prefer reproducing bugs with a test before fixing them.
 - Keep tests focused on one behaviour.

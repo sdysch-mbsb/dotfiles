@@ -6,6 +6,12 @@
 	branch = false
 [pull]
 	rebase = true
+[push]
+	autoSetupRemote = true
+[checkout]
+	defaultRemote = origin
+[fetch]
+	prune = true
 [init]
 	defaultBranch = main
 [rerere]

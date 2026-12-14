@@ -8,3 +8,5 @@
 	path = ~/.config/git/settings
 [commit]
 	gpgsign = true
+[tag]
+	gpgsign = true
