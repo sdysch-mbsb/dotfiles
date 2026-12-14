@@ -62,31 +62,3 @@ For multi-step tasks, state a brief plan:
 ```
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
-# Language specific instructions
-## Python
-
-### Conventions
-
-- Use single quotes for string literals unless double quotes improve readability.
-- Prefer uv for Python tooling.
-- Prefer type hints for public APIs.
-- Prefer clear, maintainable code over clever code.
-
-### Design
-
-- Prefer pathlib over os.path.
-- Prefer dataclasses for simple data containers.
-- Avoid unnecessary dependencies.
-
-### Plotting
-
-- For statistical or presentation-quality plots, prefer seaborn.
-- Use matplotlib's OO API (`fig, ax = plt.subplots()`).
-- Avoid relying on global pyplot state.
-
-### Testing
-
-- Prefer reproducing bugs with a test before fixing them.
-- Keep tests focused on one behaviour.
-- Avoid mocking when a real implementation is simple.
