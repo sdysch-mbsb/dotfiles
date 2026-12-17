@@ -3,6 +3,7 @@ return {
   cmd = "Zdiff",
   keys = {
     { "<leader>zd", "<cmd>Zdiff<cr>", desc = "Zdiff (uncommitted)" },
+    { "<leader>zt", "<cmd>ZdiffToggle<cr>", desc = "ZdiffToggle" },
   },
   config = function()
     vim.api.nvim_create_autocmd("FileType", {

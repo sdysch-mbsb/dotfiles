@@ -22,7 +22,6 @@
       "Bash(apt *)",
       "Bash(apt-get *)",
       "Bash(pacman *)",
-      "Bash(git push *)",
       "Bash(git reset *)",
       "Bash(git clean *)",
       "Bash(git checkout -- *)",
@@ -56,6 +55,10 @@
           {
             "type": "command",
             "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh Stop"
+          },
+          {
+            "type": "command",
+            "command": "[ -n \"$TMUX_PANE\" ] && notify-send -a Claude \"Claude ready\" \"$(tmux display-message -p -t \"$TMUX_PANE\" '#S')\" || true"
           }
         ]
       }
@@ -66,6 +69,10 @@
           {
             "type": "command",
             "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh Notification"
+          },
+          {
+            "type": "command",
+            "command": "[ -n \"$TMUX_PANE\" ] && notify-send -a Claude \"Claude ready\" \"$(tmux display-message -p -t \"$TMUX_PANE\" '#S')\" || true"
           }
         ]
       }
@@ -76,5 +83,142 @@
     "command": "${CLAUDE_CONFIG_DIR:-$HOME/.config/claude}/scripts/statusline-command.sh"
   },
   "theme": "dark",
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "spinnerVerbs": {
+  	  "mode": "replace",
+  	  "verbs": [
+  	  	  "blink-182-ing",
+  	  	  "all-the-small-processing",
+  	  	  "dammit-int",
+  	  	  "whats-my-age-againing",
+  	  	  "feeling-this-ing",
+  	  	  "first-dating",
+  	  	  "aliens-existing",
+  	  	  "anthem-ing",
+  	  	  "na-na-na-na-na-na-na-na-na-na-ing",
+
+  	  	  "entering-shikari",
+  	  	  "sorry-youre-not-a-winnering",
+  	  	  "mothershipping",
+  	  	  "satellites-ing",
+  	  	  "arguing-with-thermodynamics",
+  	  	  "gandhi-mat-ing",
+  	  	  "taking-to-the-skies",
+  	  	  "system-melting",
+  	  	  "living-outside",
+  	  	  "juggernauting",
+  	  	  "singing-as-one-in-solidarity",
+  	  	  "standing-as-statues",
+  	  	  "howling-with-the-wolves",
+  	  	  "quelle-suprising",
+  	  	  "zzzzzonking",
+  	  	  "introducing-tyrannosaurus-to-tyrannicide",
+  	  	  "entering-the-dreamers-hotel",
+  	  	  "flicking-a-switch",
+  	  	  "finding-out-the-hard-way",
+  	  	  "warming-smiles",
+  	  	  "flash-flood-of-colouring",
+  	  	  "losing-your-self",
+  	  	  "finding-the-one-true-colour",
+  	  	  "using-knowledge-and-means-to-build-upstream",
+  	  	  "being-so-adaptable",
+  	  	  "rabble-rousing",
+  	  	  "shipwrecking",
+  	  	  "awakening-the-marionettes",
+  	  	  "shouting-into-the-great-unknown",
+  	  	  "getting-no-sleep-tonight",
+  	  	  "descending-in-a-light-beam",
+
+
+  	  	  "fat-lipping",
+  	  	  "still-waiting",
+  	  	  "getting-in-too-deep",
+  	  	  "motivationing",
+  	  	  "hell-songing",
+  	  	  "underclass-heroing",
+  	  	  "making-no-difference-to-me",
+  	  	  "pieces-ing",
+  	  	  "screaming-bloody-murder",
+
+  	  	  "crawling",
+  	  	  "numb-ing",
+  	  	  "breaking-the-habit",
+  	  	  "fainting",
+  	  	  "bleeding-it-out",
+  	  	  "waiting-for-the-end",
+  	  	  "papercutting",
+  	  	  "leaving-out-all-the-rest",
+  	  	  "two-facing",
+  	  	  "emptying-the-machine",
+  	  	  "heavy-crowning",
+  	  	  "hybrid-theorising",
+  	  	  "meteora-ising",
+  	  	  "trying-so-hard-and-getting-so-far",
+
+  	  	  "scar-tissuing",
+  	  	  "snowing (Hey Oh)",
+  	  	  "cant-stopping",
+  	  	  "dani-california-ing",
+  	  	  "tell-me-babying",
+  	  	  "giving-it-away",
+
+  	  	  "fading-to-black",
+  	  	  "entering-sandman",
+  	  	  "master-of-puppeteering",
+  	  	  "nothing-else-mattering",
+  	  	  "seeking-and-destroying",
+
+  	  	  "leaving-hotel-california",
+
+  	  	  "hey-jude-ing",
+
+  	  	  "møffing",
+
+  	  	  "schlepping",
+  	  	  "kvetching",
+  	  	  "schvitzing",
+  	  	  "adding-chutzpah",
+  	  	  "mensch-ing",
+  	  	  "baking-schnitzel",
+
+  	  	  "llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch-ing",
+  	  	  "llanfair-pg-ing",
+  	  	  "cwtch-ing",
+
+  	  	  "photosynthesising",
+  	  	  "propagating",
+  	  	  "composting",
+
+  	  	  "viming",
+  	  	  "neoviming",
+  	  	  "segfaulting",
+  	  	  "escaping-insert-mode-ing",
+
+  	  	  "proofing",
+  	  	  "caramelising",
+
+  	  	  "breakdowning",
+  	  	  "moshing",
+  	  	  "headbanging",
+  	  	  "crowd-surfing",
+
+  	  	  "respawning",
+  	  	  "min-maxing",
+  	  	  "farming XP",
+
+  	  	  "faffing",
+  	  	  "pottering",
+  	  	  "brewing-tea",
+  	  	  "keeping-calm-and-carrying-on",
+  	  	  "live-laugh-loving",
+  	  	  "making-code-not-war",
+
+  	  	  "paprika-ing",
+  	  	  "goulashing",
+  	  	  
+  	  	  "zooming",
+  	  	  
+  	  	  "bolusing"
+	  ]
+  }
 }
