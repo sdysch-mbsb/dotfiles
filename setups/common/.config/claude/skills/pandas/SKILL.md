@@ -1,19 +1,15 @@
 ---
 name: pandas
-description: Best practices for Pandas data manipulation, analysis, and DataFrame operations in Python
+description: Pandas DataFrame manipulation, cleaning, aggregation, joins, and time-series patterns. Use for pandas-specific analysis/transform code; not for general Python style or plotting.
 ---
 
 # Pandas Best Practices
 
-Expert guidelines for Pandas development, focusing on data manipulation, analysis, and efficient DataFrame operations.
-
 ## Code Style and Structure
-
-- Write concise, technical responses with accurate Python examples
-- Prioritise reproducibility in data analysis workflows
-- Prefer vectorized operations over explicit loops
-- Use descriptive variable names reflecting data content
-- Follow PEP 8 style guidelines
+- Write concise, reproducible pandas code with clear variable names.
+- Prefer vectorized operations and built-in methods over Python loops.
+- Use method chaining for readable transformations; break long chains across lines.
+- Make assumptions explicit (grain, keys, expected row counts, timezone).
 
 ## DataFrame Creation and I/O
 
@@ -24,12 +20,10 @@ Expert guidelines for Pandas development, focusing on data manipulation, analysi
 - Use `chunksize` for reading large files incrementally
 
 ## Data Selection
-
-- Use `.loc[]` for label-based indexing
-- Use `.iloc[]` for integer position-based indexing
-- Avoid chained indexing (e.g., `df['col'][0]`) - use `.loc` or `.iloc` instead
-- Use boolean indexing for conditional selection: `df[df['col'] > value]`
-- Use `.query()` method for complex filtering conditions
+- Use `.loc[]` for label-based selection/assignment and `.iloc[]` for positional access.
+- Avoid chained indexing/assignment (`df['a'][0]`, `df[df.x > 0]['y'] = ...`); assign with `.loc`.
+- Use boolean masks for filtering; use `.query()` only when it improves readability.
+- Use `.copy()` when slicing a DataFrame that will be modified independently.
 
 ## Method Chaining
 
@@ -48,18 +42,15 @@ Expert guidelines for Pandas development, focusing on data manipulation, analysi
 - Document decisions about missing data handling
 
 ### Data Quality Checks
-
-- Implement data quality checks at the beginning of analysis
-- Validate data types with `.dtypes` and convert as needed
-- Check for duplicates with `.duplicated()` and handle appropriately
-- Use `.describe()` for quick statistical overview
+- Check shape, dtypes, nulls, and duplicates early (`.info()`, `.isna().sum()`, `.duplicated()`).
+- Validate key assumptions after joins/grouping (row counts, uniqueness, unexpected nulls).
+- Use `.describe()`/value counts for quick sanity checks.
 
 ### Type Conversion
-
-- Use `.astype()` for explicit type conversion
-- Use `pd.to_datetime()` for date parsing
-- Use `pd.to_numeric()` with `errors='coerce'` for safe numeric conversion
-- Utilize categorical data types for low-cardinality string columns
+- Convert types explicitly (`astype`, `to_datetime`, `to_numeric(errors='coerce')`).
+- Use nullable dtypes where missingness matters (`Int64`, `boolean`, `string`, `pd.NA`).
+- Use `category` for low-cardinality strings when it helps memory or semantics.
+- Parse datetimes with `utc=True` or an explicit timezone when mixing sources.
 
 ## Grouping and Aggregation
 
@@ -86,17 +77,15 @@ Expert guidelines for Pandas development, focusing on data manipulation, analysi
 - Use `pd.eval()` and `.eval()` for large expression evaluation
 
 ### Computation Speed
-
-- Use vectorized operations instead of `.apply()` with row-wise functions
-- Prefer built-in aggregation functions over custom ones
-- Use `.values` or `.to_numpy()` for NumPy operations when faster
+- Prefer vectorized operations and built-ins over row-wise `.apply()`.
+- Avoid `.iterrows()`/`.itertuples()` unless there is no vectorized option.
+- Use `.to_numpy()` (not `.values`) when passing data to NumPy/ML code.
 
 ### Avoiding Common Pitfalls
-
-- Avoid iterating with `.iterrows()` - use vectorized operations
-- Don't modify DataFrames while iterating
-- Be aware of SettingWithCopyWarning - use `.copy()` when needed
-- Avoid growing DataFrames row by row - collect in list and create once
+- Do not grow DataFrames row by row; collect records then `pd.DataFrame(...)`/`pd.concat(...)`.
+- Avoid `inplace=True`; prefer assignment for clarity and chaining.
+- Be explicit about index alignment; reset/index intentionally before merges or comparisons.
+- Sort or set stable ordering before operations that depend on row order.
 
 ## Time Series Operations
 
