@@ -1,12 +1,18 @@
 {
   "permissions": {
     "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(./secrets/**)",
-      "Read(./.secrets/**)",
-      "Read(./**/*id_rsa*)",
-      "Read(./**/*id_ed25519*)"
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Read(//**/secrets/**)",
+      "Read(//**/.secrets/**)",
+      "Read(//**/*id_rsa*)",
+      "Read(//**/*id_ed25519*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)"
     ],
     "ask": [
       "Bash(sudo *)",
@@ -25,8 +31,23 @@
       "Bash(git reset *)",
       "Bash(git clean *)",
       "Bash(git checkout -- *)",
-      "Bash(git restore *)"
-    ]
+      "Bash(git restore *)",
+      "Bash(git push --force*)",
+      "Bash(git rebase*)",
+      "Bash(git branch -D *)",
+      "Bash(dd *)",
+      "Bash(mkfs*)",
+      "Bash(shutdown *)",
+      "Bash(reboot)",
+      "Bash(*prune*)"
+    ],
+    "blockReadsOutsideWorkingDirectories": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "credentials": {
+      "preset": "standard"
+    }
   },
   "hooks": {
     "UserPromptSubmit": [
@@ -34,7 +55,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh UserPromptSubmit"
+            "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh UserPromptSubmit",
+            "timeout": 5
           }
         ]
       }
@@ -44,7 +66,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh PreToolUse"
+            "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh PreToolUse",
+            "timeout": 5
           }
         ]
       }
@@ -54,11 +77,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh Stop"
+            "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh Stop",
+            "timeout": 5
           },
           {
             "type": "command",
-            "command": "[ -n \"$TMUX_PANE\" ] && notify-send -a Claude \"Claude ready\" \"$(tmux display-message -p -t \"$TMUX_PANE\" '#S')\" || true"
+            "command": "[ -n \"$TMUX_PANE\" ] && notify-send -a Claude \"Claude ready\" \"$(tmux display-message -p -t \"$TMUX_PANE\" '#S')\" || true",
+            "timeout": 5
           }
         ]
       }
@@ -68,11 +93,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh Notification"
+            "command": "~/.config/tmux/plugins/tmux-agent-status/hooks/better-hook.sh Notification",
+            "timeout": 5
           },
           {
             "type": "command",
-            "command": "[ -n \"$TMUX_PANE\" ] && notify-send -a Claude \"Claude ready\" \"$(tmux display-message -p -t \"$TMUX_PANE\" '#S')\" || true"
+            "command": "[ -n \"$TMUX_PANE\" ] && notify-send -a Claude \"Claude ready\" \"$(tmux display-message -p -t \"$TMUX_PANE\" '#S')\" || true",
+            "timeout": 5
           }
         ]
       }
